@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FOUND | Archive</title>
+
+  <style>
+    body {
+      background-color: #58b1ed;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 60px;
+      letter-spacing: 8px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: normal;
+    }
+
+    #thoughtArchive {
+      max-width: 600px;
+      margin: 40px auto;
+    }
+
+    .thought {
+      background-color: #f0f0f0;
+      padding: 20px;
+      margin: 15px 0;
+      text-align: left;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      padding: 12px 30px;
+      background-color: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-family: "Courier New", monospace;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>FOUND</h1>
+
+  <h2>THE ARCHIVE</h2>
+
+  <div id="thoughtArchive"></div>
+
+  <br>
+
+  <button onclick="window.location.href='FoundProject.html'">
+    Leave Another Thought
+  </button>
+
+  <script>
+
+    // Retrieve all saved thoughts
+    const thoughts = JSON.parse(localStorage.getItem("thoughts")) || [];
+
+    const archive = document.getElementById("thoughtArchive");
+
+    // Check whether there are any thoughts
+    if (thoughts.length === 0) {
+
+      archive.textContent = "Nothing has been left... Yet.";
+
+    } else {
+
+      // Display every thought
+      thoughts.forEach(function(thought) {
+
+        const entry = document.createElement("div");
+
+        entry.className = "thought";
+
+        entry.textContent = thought;
+
+        archive.appendChild(entry);
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
