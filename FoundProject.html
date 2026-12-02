@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lost Thoughts</title>
+
+  <style>
+    textarea {
+      width: 400px;
+      height: 120px;
+      padding: 12px;
+      font-size: 16px;
+    }
+    body {
+  background-color: #58b1ed;
+  font-family: Courier New, serif;
+  text-align: center;
+  padding: 40px;
+}
+
+h1 {
+  font-size: 60px;
+  letter-spacing: 8px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+p {
+  font-size: 16px;
+  color: #555555;
+}
+
+button {
+  padding: 12px 30px;
+  background-color: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+  </style>
+</head>
+
+<body>
+<h1>FOUND</h1>
+<p>A temporary place for things that no longer need to be carried.</p>
+  <h2>Lost Thoughts</h2>
+
+  <textarea id="thoughtInput" placeholder="Confess something inconsequential..."></textarea>
+  <br>
+  <button onclick="submitThought()">Leave it here</button>
+
+<br><br>
+
+<button onclick="window.location.href='archive.html'">
+    What's been left
+</button>
+<script>
+function submitThought() {
+
+    // Get what the visitor typed
+    const thought = document.getElementById("thoughtInput").value;
+
+    // Make sure they didn't submit an empty thought
+    if (thought.trim() === "") {
+        alert("Write something that deserves to Exist");
+        return;
+    }
+
+    // Get previously saved thoughts
+    let thoughts = JSON.parse(localStorage.getItem("thoughts")) || [];
+
+    // Add the new thought to the collection
+    thoughts.push(thought);
+
+    // Save the updated collection
+    localStorage.setItem("thoughts", JSON.stringify(thoughts));
+
+    // Let the visitor know it worked
+    alert("One less thought to carry");
+
+    // Clear the text box
+    document.getElementById("thoughtInput").value = "";
+}
+</script>
+</body>
+</html>
