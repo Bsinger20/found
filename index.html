@@ -3,11 +3,63 @@
 <html>
 <head>
   <title>Lost Thoughts</title>
-  canvas{margin-top:auto;width:100%;max-width:1000px;image-rendering:pixelated;image-rendering:crisp-edges;cursor:crosshair;display:block}
 </style>
 </head>
+  </style>
+</head>
+
 <body>
-<header><h1>pixel garden</h1><p>click anywhere to plant a flower</p></header>
+<h1>FOUND</h1>
+<p>A temporary place for things that no longer need to be carried.</p>
+  <h2>Lost Thoughts</h2>
+
+  <textarea id="thoughtInput" placeholder="Confess something inconsequential..."></textarea>
+  <br>
+  <button onclick="submitThought()">Leave it here</button>
+
+<br><br>
+
+<button onclick="window.location.href='archive.html'">
+    What's been left
+</button>
+  <body>
+  
+  <style>
+    textarea {
+      width: 400px;
+      height: 120px;
+      padding: 12px;
+      font-size: 16px;
+    }
+    body {
+  background-color: #58b1ed;
+  font-family: Courier New, serif;
+  text-align: center;
+  padding: 40px;
+}
+
+h1 {
+  font-size: 60px;
+  letter-spacing: 8px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+p {
+  font-size: 16px;
+  color: #555555;
+}
+
+button {
+  padding: 12px 30px;
+  background-color: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+<header><p>click anywhere to plant a flower</p></header>
 <canvas id="c" aria-label="Animated pixel flowers growing and wilting"></canvas>
 <script>
 const W=192,H=108,G=H-10,K='#111';
@@ -130,58 +182,6 @@ c.addEventListener('pointerdown',e=>{
 requestAnimationFrame(frame);
 </script>
 
-  <style>
-    textarea {
-      width: 400px;
-      height: 120px;
-      padding: 12px;
-      font-size: 16px;
-    }
-    body {
-  background-color: #58b1ed;
-  font-family: Courier New, serif;
-  text-align: center;
-  padding: 40px;
-}
-
-h1 {
-  font-size: 60px;
-  letter-spacing: 8px;
-}
-
-h2 {
-  font-size: 28px;
-}
-
-p {
-  font-size: 16px;
-  color: #555555;
-}
-
-button {
-  padding: 12px 30px;
-  background-color: black;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-  </style>
-</head>
-
-<body>
-<h1>FOUND</h1>
-<p>A temporary place for things that no longer need to be carried.</p>
-  <h2>Lost Thoughts</h2>
-
-  <textarea id="thoughtInput" placeholder="Confess something inconsequential..."></textarea>
-  <br>
-  <button onclick="submitThought()">Leave it here</button>
-
-<br><br>
-
-<button onclick="window.location.href='archive.html'">
-    What's been left
-</button>
 <script>
 function submitThought() {
 
