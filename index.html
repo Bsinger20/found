@@ -46,7 +46,8 @@
   h1 { font-size: 60px; letter-spacing: 8px; margin: 0 0 .3em; }
   h2 { font-size: 28px; margin: 1em 0 .6em; }
   p  { font-size: 16px; color: #a9b8d4; margin: 0; }
-     p.hint {
+   .box { position: relative; margin-bottom: 14px; }   
+  p.hint {
     position: absolute;
     right: 100%;
     top: 0;
@@ -60,8 +61,8 @@
     padding: 10px 12px;
     box-sizing: border-box;
   }
-
   textarea {
+    display: block;
     width: 400px;
     max-width: 90vw;
     height: 120px;
@@ -110,6 +111,14 @@
   }
   .howto-panel summary { cursor: pointer; padding: 6px 0; }
   .howto-panel p { font-size: 13px; margin: 4px 0 10px; }
+  @media (max-width: 1000px) {
+    p.hint {
+      position: static;
+      width: auto;
+      margin: 12px 0 0;
+      text-align: center;
+    }
+  }
 </style>
 </head>
 
@@ -139,15 +148,16 @@
 <main>
   <h1>FOUND</h1>
   <p>A temporary place for things that no longer need to be carried.</p>
-  <h2>Lost Thoughts</h2>
+    <h2>Lost Thoughts</h2>
 
-  <textarea id="thoughtInput" placeholder="Confess something inconsequential..."></textarea>
-  <br>
+  <div class="box">
+    <textarea id="thoughtInput" placeholder="Confess something inconsequential..."></textarea>
+    <p class="hint">tap anywhere to plant a flower</p>
+  </div>
+
   <button onclick="submitThought()">Leave it here</button>
   <br>
   <button onclick="window.location.href='archive.html'">What's been left</button>
-
-  <p class="hint">tap anywhere to plant a flower</p>
 </main>
 
 <script>
